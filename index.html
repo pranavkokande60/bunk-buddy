@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="BUNK BUDDY – Smart Attendance Calculator, Semester Planner, and Weekly Timetable tracker for students."
+  />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>BUNK BUDDY — Smart Attendance Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#overview" class="brand" aria-label="BUNK BUDDY Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" width="28" height="28">
+            <rect width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.1" />
+            <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-opacity="0.25" stroke-width="2.5" />
+            <path d="M14 6A8 8 0 1 1 6 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M11 14.2L13.2 16.4L17.4 11.8" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">BUNK BUDDY</span>
+          <span class="brand-tag">Attendance Planner</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#overview" class="nav-link active" data-nav="overview">Overview</a>
+        <a href="#calculator" class="nav-link" data-nav="calculator">Attendance Calculator</a>
+        <a href="#subjects" class="nav-link" data-nav="subjects">My Subjects</a>
+        <a href="#timetable" class="nav-link" data-nav="timetable">Timetable</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="cmd-open-btn"
+          class="cmd-trigger"
+          aria-label="Open command palette"
+          title="Command Palette (Ctrl+K)"
+        >
+          <i data-lucide="command" aria-hidden="true"></i>
+          <span class="cmd-trigger-text">Quick Jump</span>
+          <kbd class="kbd-hint">Ctrl K</kbd>
+        </button>
+
+        <div class="threshold-control" title="Target attendance threshold">
+          <label for="threshold-select" class="sr-only">Target attendance threshold</label>
+          <select id="threshold-select" class="threshold-select" aria-label="Target attendance threshold">
+            <option value="65">Target: 65%</option>
+            <option value="70">Target: 70%</option>
+            <option value="75" selected>Target: 75%</option>
+            <option value="80">Target: 80%</option>
+            <option value="85">Target: 85%</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Switch to light theme"
+          title="Toggle color theme"
+        >
+          <i data-lucide="sun" class="icon-sun" aria-hidden="true"></i>
+          <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn mobile-only"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <i data-lucide="menu" class="icon-menu" aria-hidden="true"></i>
+          <i data-lucide="x" class="icon-close" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#overview" class="mobile-nav-link" data-nav="overview">Overview</a>
+        <a href="#calculator" class="mobile-nav-link" data-nav="calculator">Attendance Calculator</a>
+        <a href="#subjects" class="mobile-nav-link" data-nav="subjects">My Subjects</a>
+        <a href="#timetable" class="mobile-nav-link" data-nav="timetable">Timetable</a>
+        <a href="#about" class="mobile-nav-link" data-nav="about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / Overview Section -->
+    <section id="overview" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="threshold-pill">
+            <span class="threshold-dot" aria-hidden="true"></span>
+            <span><span data-threshold-text>75</span>% Minimum Attendance Standard</span>
+          </div>
+          <h1 class="hero-title">Your Attendance. Your Rules.</h1>
+          <p class="hero-subtitle">
+            Know exactly where you stand, how many classes you can miss, and what it takes to get back on track.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary">
+              <i data-lucide="calculator" aria-hidden="true"></i>
+              <span>Open Calculator</span>
+            </a>
+            <a href="#subjects" class="btn btn-secondary">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              <span>Manage Subjects</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Restrained Visual Threshold Scale -->
+        <aside class="hero-visual" aria-label="Attendance Rule Reference">
+          <div class="rule-panel">
+            <div class="rule-panel-header">
+              <span class="rule-panel-label">Benchmark Scale</span>
+              <span class="mono-badge">Target: <span data-threshold-text>75</span>.00%</span>
+            </div>
+            <div class="scale-track-wrap" aria-hidden="true">
+              <div class="scale-track">
+                <div id="hero-scale-crit" class="scale-zone scale-zone-crit" style="width: 75%"></div>
+                <div id="hero-scale-safe" class="scale-zone scale-zone-safe" style="width: 25%"></div>
+                <div id="hero-scale-marker" class="scale-marker" style="left: 75%">
+                  <span class="scale-marker-tag"><span data-threshold-text>75</span>%</span>
+                </div>
+              </div>
+              <div class="scale-labels">
+                <span>0%</span>
+                <span>50%</span>
+                <span><span data-threshold-text>75</span>% Threshold</span>
+                <span>100%</span>
+              </div>
+            </div>
+            <div class="rule-legend">
+              <div class="rule-item">
+                <span class="status-dot dot-safe" aria-hidden="true"></span>
+                <div>
+                  <strong>Above <span data-threshold-text>75</span>%</strong>
+                  <p>Safe margin — shows exact classes you can miss.</p>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="status-dot dot-warn" aria-hidden="true"></span>
+                <div>
+                  <strong>Exactly <span data-threshold-text>75</span>%</strong>
+                  <p>At minimum threshold — 0 safe bunks remaining.</p>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="status-dot dot-crit" aria-hidden="true"></span>
+                <div>
+                  <strong>Below <span data-threshold-text>75</span>%</strong>
+                  <p>Shortage — computes consecutive classes to recover.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Attendance Calculator Section -->
+    <section id="calculator" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Calculator &amp; Semester Planner</span>
+            <h2 class="section-title">Attendance Calculator</h2>
+          </div>
+          <p class="section-desc">
+            Compute your exact standing against the <span data-threshold-text>75</span>% rule, simulate upcoming classes, and plan your remaining semester.
+          </p>
+        </div>
+
+        <div class="calculator-grid">
+          <!-- Input Form -->
+          <form id="calc-form" class="panel calc-form-panel" novalidate>
+            <div class="form-group">
+              <label for="calc-total" class="form-label">Total Classes Held</label>
+              <input
+                type="number"
+                id="calc-total"
+                name="total"
+                class="form-input"
+                inputmode="numeric"
+                min="1"
+                step="1"
+                placeholder="e.g. 40"
+                aria-describedby="calc-total-hint calc-total-error"
+              />
+              <p id="calc-total-hint" class="form-hint">Must be a whole number greater than 0.</p>
+              <p id="calc-total-error" class="form-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="calc-attended" class="form-label">Classes Attended</label>
+              <input
+                type="number"
+                id="calc-attended"
+                name="attended"
+                class="form-input"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                placeholder="e.g. 32"
+                aria-describedby="calc-attended-hint calc-attended-error"
+              />
+              <p id="calc-attended-hint" class="form-hint">Whole number between 0 and total classes held.</p>
+              <p id="calc-attended-error" class="form-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="calc-remaining" class="form-label">
+                Remaining Semester Classes <span class="label-optional">(optional)</span>
+              </label>
+              <input
+                type="number"
+                id="calc-remaining"
+                name="remaining"
+                class="form-input"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                placeholder="e.g. 20"
+                aria-describedby="calc-remaining-hint calc-remaining-error"
+              />
+              <p id="calc-remaining-hint" class="form-hint">Optional: calculates end-of-semester bunk budget &amp; feasibility.</p>
+              <p id="calc-remaining-error" class="form-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="calc-submit-btn" class="btn btn-primary">
+                <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                <span>Calculate Attendance</span>
+              </button>
+              <button type="button" id="calc-reset-btn" class="btn btn-secondary">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Results Visualization -->
+          <div class="panel calc-result-panel" aria-live="polite">
+            <!-- Empty / Initial Prompt -->
+            <div id="calc-empty" class="calc-empty">
+              <div class="empty-ring" aria-hidden="true">
+                <span>--%</span>
+              </div>
+              <h3>Ready to calculate</h3>
+              <p>
+                Enter your total and attended classes on the left to see your percentage, status, what-if projection, and semester plan.
+              </p>
+            </div>
+
+            <!-- Active Results -->
+            <div id="calc-results" class="calc-results" hidden>
+              <div class="result-top">
+                <div class="ring-container" aria-label="Attendance percentage indicator">
+                  <svg class="progress-ring" viewBox="0 0 140 140" width="140" height="140">
+                    <circle class="ring-bg" cx="70" cy="70" r="56" />
+                    <circle id="calc-ring-fill" class="ring-fill" cx="70" cy="70" r="56" />
+                    <g id="calc-ring-tick-group" transform="rotate(270 70 70)">
+                      <line class="ring-threshold-tick" x1="126" y1="70" x2="136" y2="70" aria-hidden="true" />
+                    </g>
+                  </svg>
+                  <div class="ring-center">
+                    <span id="res-percentage" class="ring-value">0.00%</span>
+                    <span class="ring-sub"><span data-threshold-text>75</span>% min</span>
+                  </div>
+                </div>
+
+                <div class="result-summary">
+                  <span id="res-status-badge" class="status-badge">Safe</span>
+                  <p id="res-explanation" class="result-explanation"></p>
+                </div>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <span class="metric-label">Attended</span>
+                  <strong id="res-attended" class="metric-value">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Missed</span>
+                  <strong id="res-missed" class="metric-value">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Safe Bunks</span>
+                  <strong id="res-bunk" class="metric-value">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Classes to <span data-threshold-text>75</span>%</span>
+                  <strong id="res-recovery" class="metric-value">0</strong>
+                </div>
+              </div>
+
+              <!-- Semester-End Forecast (shown when Remaining Classes > 0) -->
+              <div id="semester-forecast-box" class="forecast-box" hidden>
+                <div class="simulator-header">
+                  <span class="simulator-title">Semester-End Forecast</span>
+                  <span id="forecast-badge" class="status-badge status-safe">Reachable</span>
+                </div>
+                <div class="forecast-metrics">
+                  <div>
+                    <span class="metric-label">Max Possible</span>
+                    <strong id="forecast-max" class="mono-cell">--</strong>
+                  </div>
+                  <div>
+                    <span class="metric-label">Must Attend</span>
+                    <strong id="forecast-need" class="mono-cell">--</strong>
+                  </div>
+                  <div>
+                    <span class="metric-label">Semester Bunk Budget</span>
+                    <strong id="forecast-budget" class="mono-cell">--</strong>
+                  </div>
+                </div>
+                <p id="forecast-note" class="sim-summary"></p>
+              </div>
+
+              <!-- What-If Scenario Simulator -->
+              <div class="simulator-box">
+                <div class="simulator-header">
+                  <span class="simulator-title">What-If Projection</span>
+                  <span id="sim-projected-badge" class="status-badge status-safe">85.00%</span>
+                </div>
+                <div class="simulator-controls">
+                  <div class="sim-stepper">
+                    <span class="sim-label">Attend next</span>
+                    <div class="stepper-group">
+                      <button type="button" class="stepper-btn" data-sim="attend" data-delta="-1" aria-label="Decrease planned attended classes">-</button>
+                      <span id="sim-attend-val" class="stepper-val">0</span>
+                      <button type="button" class="stepper-btn" data-sim="attend" data-delta="1" aria-label="Increase planned attended classes">+</button>
+                    </div>
+                  </div>
+                  <div class="sim-stepper">
+                    <span class="sim-label">Miss next</span>
+                    <div class="stepper-group">
+                      <button type="button" class="stepper-btn" data-sim="miss" data-delta="-1" aria-label="Decrease planned missed classes">-</button>
+                      <span id="sim-miss-val" class="stepper-val">0</span>
+                      <button type="button" class="stepper-btn" data-sim="miss" data-delta="1" aria-label="Increase planned missed classes">+</button>
+                    </div>
+                  </div>
+                  <button type="button" id="sim-reset-btn" class="btn btn-secondary btn-sm">Reset Sim</button>
+                </div>
+                <p id="sim-summary" class="sim-summary"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multiple Subject Management Section -->
+    <section id="subjects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Multi-Subject Tracker</span>
+            <h2 class="section-title">My Subjects</h2>
+          </div>
+          <div class="section-header-actions">
+            <div id="view-switch" class="segmented-switch" role="group" aria-label="Subjects view mode" hidden>
+              <button type="button" class="seg-btn active" data-view="table">Table</button>
+              <button type="button" class="seg-btn" data-view="chart">Comparison</button>
+            </div>
+            <input type="file" id="import-file-input" accept="application/json,.json" hidden />
+            <button type="button" id="import-btn" class="btn btn-secondary btn-sm" title="Import subjects from JSON backup">
+              <i data-lucide="upload" aria-hidden="true"></i>
+              <span>Import</span>
+            </button>
+            <button type="button" id="export-btn" class="btn btn-secondary btn-sm" hidden title="Export subjects as JSON backup">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Export</span>
+            </button>
+            <button type="button" id="clear-all-btn" class="btn btn-danger-ghost btn-sm" hidden>
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+              <span>Clear All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Strip -->
+        <div class="summary-strip" aria-label="Subjects summary">
+          <div class="summary-item">
+            <span class="summary-label">Total Subjects</span>
+            <strong id="sum-total" class="summary-value">0</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Meeting <span data-threshold-text>75</span>%</span>
+            <strong id="sum-above" class="summary-value text-safe">0</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Below <span data-threshold-text>75</span>%</span>
+            <strong id="sum-below" class="summary-value text-crit">0</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Aggregate Attendance</span>
+            <strong id="sum-aggregate" class="summary-value">--</strong>
+          </div>
+        </div>
+
+        <!-- Main Subjects Workspace -->
+        <div id="subjects-list-view">
+          <!-- Add Subject Form -->
+          <form id="subject-form" class="panel subject-form" novalidate>
+            <div class="subject-form-header">
+              <h3>Add a Subject</h3>
+              <span class="form-hint">Saved automatically to your browser</span>
+            </div>
+            <div class="subject-form-fields">
+              <div class="form-group">
+                <label for="sub-name" class="form-label">Subject Name</label>
+                <input
+                  type="text"
+                  id="sub-name"
+                  name="name"
+                  class="form-input"
+                  maxlength="60"
+                  placeholder="e.g. Data Structures"
+                  aria-describedby="sub-name-error"
+                />
+                <p id="sub-name-error" class="form-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="sub-total" class="form-label">Total Classes</label>
+                <input
+                  type="number"
+                  id="sub-total"
+                  name="total"
+                  class="form-input"
+                  inputmode="numeric"
+                  min="1"
+                  step="1"
+                  placeholder="e.g. 30"
+                  aria-describedby="sub-total-error"
+                />
+                <p id="sub-total-error" class="form-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="sub-attended" class="form-label">Attended Classes</label>
+                <input
+                  type="number"
+                  id="sub-attended"
+                  name="attended"
+                  class="form-input"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  placeholder="e.g. 24"
+                  aria-describedby="sub-attended-error"
+                />
+                <p id="sub-attended-error" class="form-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="subject-form-submit">
+                <button type="submit" id="sub-add-btn" class="btn btn-primary">
+                  <i data-lucide="plus" aria-hidden="true"></i>
+                  <span>Add Subject</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Search & Filter Toolbar -->
+          <div id="subjects-toolbar" class="subjects-toolbar" hidden>
+            <div class="search-wrap">
+              <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="sub-search"
+                class="form-input search-input"
+                placeholder="Search subjects... (press /)"
+                aria-label="Search subjects by name"
+              />
+            </div>
+
+            <div class="toolbar-right">
+              <div class="filter-group" role="group" aria-label="Filter subjects by attendance status">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="safe">Safe (&gt;<span data-threshold-text>75</span>%)</button>
+                <button type="button" class="filter-btn" data-filter="threshold">At <span data-threshold-text>75</span>%</button>
+                <button type="button" class="filter-btn" data-filter="shortage">Shortage (&lt;<span data-threshold-text>75</span>%)</button>
+              </div>
+
+              <select id="sub-sort" class="sort-select" aria-label="Sort subjects">
+                <option value="recent">Sort: Recently Added</option>
+                <option value="pct-asc">Sort: Lowest % First</option>
+                <option value="pct-desc">Sort: Highest % First</option>
+                <option value="name-asc">Sort: Name (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="subjects-empty" class="panel empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <i data-lucide="folder-open"></i>
+            </div>
+            <h3>No subjects added yet</h3>
+            <p>
+              Add your courses above to track attendance per subject, log daily classes with one click, and build your weekly timetable.
+            </p>
+            <button type="button" id="load-sample-btn" class="btn btn-secondary btn-sm empty-cta">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>Load Sample Semester</span>
+            </button>
+          </div>
+
+          <!-- No Filter Matches State -->
+          <div id="subjects-no-match" class="panel empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <i data-lucide="search-x"></i>
+            </div>
+            <h3>No matching subjects</h3>
+            <p>Try clearing your search query or switching the status filter.</p>
+          </div>
+
+          <!-- Subjects Table / Responsive List -->
+          <div id="subjects-table-wrap" class="panel table-panel" hidden>
+            <table class="subjects-table">
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Classes</th>
+                  <th scope="col">Attendance</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Allowance / Recovery</th>
+                  <th scope="col" class="col-actions">Quick Log &amp; Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subjects-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Subject Threshold Comparison Chart -->
+          <div id="subjects-chart-wrap" class="panel chart-panel" hidden>
+            <div class="chart-header">
+              <div>
+                <h3>Subject Comparison</h3>
+                <p class="form-hint">Visualizing every subject against your <span data-threshold-text>75</span>% target benchmark.</p>
+              </div>
+              <span class="mono-badge">Threshold: <span data-threshold-text>75</span>%</span>
+            </div>
+            <div id="subjects-chart-bars" class="chart-bars-list"></div>
+          </div>
+        </div>
+
+        <!-- Subject Detail View (shown when a subject is selected) -->
+        <div id="subject-detail-view" class="panel detail-panel" hidden aria-live="polite">
+          <div class="detail-topbar">
+            <button type="button" id="detail-back-btn" class="btn btn-secondary btn-sm">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Back to My Subjects</span>
+            </button>
+            <div class="detail-topbar-actions">
+              <button type="button" id="detail-edit-btn" class="btn btn-secondary btn-sm">
+                <i data-lucide="pencil" aria-hidden="true"></i>
+                <span>Edit</span>
+              </button>
+              <button type="button" id="detail-delete-btn" class="btn btn-danger-ghost btn-sm">
+                <i data-lucide="trash-2" aria-hidden="true"></i>
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-body">
+            <div class="detail-visual">
+              <div class="ring-container" aria-label="Subject attendance percentage">
+                <svg class="progress-ring" viewBox="0 0 140 140" width="140" height="140">
+                  <circle class="ring-bg" cx="70" cy="70" r="56" />
+                  <circle id="detail-ring-fill" class="ring-fill" cx="70" cy="70" r="56" />
+                  <g id="detail-ring-tick-group" transform="rotate(270 70 70)">
+                    <line class="ring-threshold-tick" x1="126" y1="70" x2="136" y2="70" aria-hidden="true" />
+                  </g>
+                </svg>
+                <div class="ring-center">
+                  <span id="detail-percentage" class="ring-value">0.00%</span>
+                  <span class="ring-sub"><span data-threshold-text>75</span>% min</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-info">
+              <div class="detail-title-row">
+                <h3 id="detail-name" class="detail-title">Subject</h3>
+                <span id="detail-status-badge" class="status-badge">Safe</span>
+              </div>
+              <p id="detail-explanation" class="result-explanation"></p>
+
+              <div class="metrics-grid detail-metrics">
+                <div class="metric-box">
+                  <span class="metric-label">Total Classes</span>
+                  <strong id="detail-total" class="metric-value">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Attended</span>
+                  <strong id="detail-attended" class="metric-value">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Missed</span>
+                  <strong id="detail-missed" class="metric-value">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Safe Bunks</span>
+                  <strong id="detail-bunk" class="metric-value">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Classes to <span data-threshold-text>75</span>%</span>
+                  <strong id="detail-recovery" class="metric-value">0</strong>
+                </div>
+              </div>
+
+              <div class="detail-quick-log">
+                <span class="quick-log-label">Quick log class:</span>
+                <button type="button" id="detail-mark-attended" class="btn btn-secondary btn-sm">
+                  <i data-lucide="plus" aria-hidden="true"></i>
+                  <span>Attended (+1)</span>
+                </button>
+                <button type="button" id="detail-mark-missed" class="btn btn-secondary btn-sm">
+                  <i data-lucide="minus" aria-hidden="true"></i>
+                  <span>Missed (+1 total)</span>
+                </button>
+              </div>
+
+              <div id="detail-history-wrap" class="detail-history" hidden>
+                <span class="quick-log-label">Recent quick-logs:</span>
+                <div id="detail-history-list" class="history-chips"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Timetable & Daily Planner Section -->
+    <section id="timetable" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Weekly Schedule</span>
+            <h2 class="section-title">Timetable &amp; Daily Impact</h2>
+          </div>
+          <p class="section-desc">
+            Assign subjects to weekdays to log today&apos;s classes in one click or preview the exact impact of skipping a day.
+          </p>
+        </div>
+
+        <div class="panel timetable-panel">
+          <div class="timetable-topbar">
+            <div class="day-tabs" role="tablist" aria-label="Weekday selector">
+              <button type="button" class="day-tab active" data-day="Mon" role="tab" aria-selected="true">Mon</button>
+              <button type="button" class="day-tab" data-day="Tue" role="tab" aria-selected="false">Tue</button>
+              <button type="button" class="day-tab" data-day="Wed" role="tab" aria-selected="false">Wed</button>
+              <button type="button" class="day-tab" data-day="Thu" role="tab" aria-selected="false">Thu</button>
+              <button type="button" class="day-tab" data-day="Fri" role="tab" aria-selected="false">Fri</button>
+              <button type="button" class="day-tab" data-day="Sat" role="tab" aria-selected="false">Sat</button>
+            </div>
+
+            <form id="timetable-add-form" class="timetable-add-form">
+              <label for="tt-subject-select" class="sr-only">Add subject to selected day</label>
+              <select id="tt-subject-select" class="sort-select" aria-label="Select subject to schedule">
+                <option value="">Select subject to schedule...</option>
+              </select>
+              <button type="submit" id="tt-add-btn" class="btn btn-primary btn-sm">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                <span>Add Slot</span>
+              </button>
+            </form>
+          </div>
+
+          <div id="timetable-empty" class="empty-state timetable-empty">
+            <div class="empty-icon" aria-hidden="true">
+              <i data-lucide="calendar-days"></i>
+            </div>
+            <h3>No classes scheduled for <span id="tt-empty-day">Monday</span></h3>
+            <p>Add subjects above to build your timetable for this day and see skip-day impact.</p>
+          </div>
+
+          <div id="timetable-list" class="timetable-list" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Methodology Section -->
+    <section id="about" class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Methodology</span>
+            <h2 class="section-title">How BUNK BUDDY Works</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <article class="panel about-card">
+            <div class="about-icon" aria-hidden="true">
+              <i data-lucide="percent"></i>
+            </div>
+            <h3>Exact Threshold Math</h3>
+            <p>
+              Status is evaluated directly against the exact <span data-threshold-text>75</span>% ratio before rounding, so 74.99% is never misclassified as safe.
+            </p>
+            <code class="formula-code">percentage = (attended / total) × 100</code>
+          </article>
+
+          <article class="panel about-card">
+            <div class="about-icon" aria-hidden="true">
+              <i data-lucide="shield-check"></i>
+            </div>
+            <h3>Safe Bunk Margin</h3>
+            <p>
+              When you are at or above the threshold, BUNK BUDDY calculates the maximum additional classes you can miss without dropping below it.
+            </p>
+            <code class="formula-code">bunk = floor(attended / T − total)</code>
+          </article>
+
+          <article class="panel about-card">
+            <div class="about-icon" aria-hidden="true">
+              <i data-lucide="trending-up"></i>
+            </div>
+            <h3>Recovery Planning</h3>
+            <p>
+              If your attendance falls below the target, you get the exact number of consecutive classes you need to attend to recover.
+            </p>
+            <code class="formula-code">required = ceil((T × total − attended) / (1 − T))</code>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>BUNK BUDDY</strong>
+        <span>Smart Attendance Calculator — All data stored locally in your browser.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#overview">Overview</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#subjects">My Subjects</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div id="cmd-modal" class="modal-backdrop cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="cmd-card">
+      <div class="cmd-input-row">
+        <i data-lucide="search" class="cmd-search-icon" aria-hidden="true"></i>
+        <input
+          type="text"
+          id="cmd-input"
+          class="cmd-input"
+          placeholder="Jump to a subject, section, or action..."
+          autocomplete="off"
+          aria-label="Filter commands"
+        />
+        <kbd class="kbd-hint">Esc</kbd>
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Edit Subject Modal -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="edit-modal-title">Edit Subject</h3>
+        <button type="button" class="icon-btn" id="edit-modal-close" aria-label="Close edit dialog">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <form id="edit-form" novalidate>
+        <input type="hidden" id="edit-sub-id" />
+        <div class="form-group">
+          <label for="edit-sub-name" class="form-label">Subject Name</label>
+          <input
+            type="text"
+            id="edit-sub-name"
+            class="form-input"
+            maxlength="60"
+            aria-describedby="edit-sub-name-error"
+          />
+          <p id="edit-sub-name-error" class="form-error" role="alert" aria-live="polite"></p>
+        </div>
+        <div class="form-group">
+          <label for="edit-sub-total" class="form-label">Total Classes Held</label>
+          <input
+            type="number"
+            id="edit-sub-total"
+            class="form-input"
+            inputmode="numeric"
+            min="1"
+            step="1"
+            aria-describedby="edit-sub-total-error"
+          />
+          <p id="edit-sub-total-error" class="form-error" role="alert" aria-live="polite"></p>
+        </div>
+        <div class="form-group">
+          <label for="edit-sub-attended" class="form-label">Classes Attended</label>
+          <input
+            type="number"
+            id="edit-sub-attended"
+            class="form-input"
+            inputmode="numeric"
+            min="0"
+            step="1"
+            aria-describedby="edit-sub-attended-error"
+          />
+          <p id="edit-sub-attended-error" class="form-error" role="alert" aria-live="polite"></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="edit-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="edit-save-btn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Confirm Action</h3>
+        <button type="button" class="icon-btn" id="confirm-modal-close" aria-label="Close confirmation dialog">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p id="confirm-modal-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
